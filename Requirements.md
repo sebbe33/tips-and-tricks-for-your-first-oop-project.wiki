@@ -1,5 +1,5 @@
 # Requirements
-Sigh... Boring stuff, right? Well, that might be the case but they are vital to the success of your project. Requirements serve many purposes, although two of the more important ones are:
+Sigh... Boring stuff, right? Well, that might be the case but they are vital to the success of your project. Requirements serve many purposes, although some of the more important ones are:
 * helping you to go from the abstract project ideas in your head, to something concrete and formal on paper. In doing so they
 * force you to investigate what is feasible to create, thus refining your original ideas and narrowing your project's scope.
 * Serve as a basis of communication between team members, and customers, by establishing a commonly-understood dictionary.
@@ -38,7 +38,7 @@ Now, the main problem with the above requirement is that it is very hard to see 
 
 > REQ2 The system shall support the user updating his profile
 
-> REQ2 The system shall support the user updating his status
+> REQ3 The system shall support the user updating his status
 
 > ...
 
