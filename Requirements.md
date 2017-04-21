@@ -36,7 +36,7 @@ Purpose: In order to block access a user's access while the user is under invest
 
 The above example is fairly simplistic, yet straightforward. It tells us the essential things we need to know: what should implemented (but now how), and why this functionality is needed. Note that it's important to specify the purpose; by doing so, you give more insight to the developers implementing the functionality, meaning that they have more information of the intended purpose of use, meaning that the outcome will be better. It is also important to assign a unique identifier (e.g. REQ1 in the example above) to every requirement. This is needed for inter-references between requirements. For example, you can specify that the requirement REQ1 is dependent on another requirement REQ4 - "A system administrator should be able to login", meaning that a system administrator must be able to login before he can deactivate users' accounts.
 
-Now, the above textual format should be enough for your first project. You should, however, be aware that there are several other formats for specifying functional requirements, each with their pros and cons. You can, for example, specify that use cases should be functional requirements. For more formats of specifying functional requirements, see the material in [Further Reading](#Furtherreading)
+Now, the above textual format should be enough for your first project. You should, however, be aware that there are several other formats for specifying functional requirements, each with their pros and cons. You can, for example, specify that use cases should be functional requirements. For more formats of specifying functional requirements, see the material in [Further Reading](#FurtherReading).
 
 ### Non-Functional Requirements (A.K.A Quality Requirements)
 While functional requirements specify concrete functionalities, Non-Functional requirements (also known as Quality Requirements) specify how functionalities should perceived, i.e. the quality of the implemented functionalities (hence the name _Quality Requirements_). This might sound very abstract, and that's because it is. In layman's terms you can thing of functional requirements as describing the existens of functionality (it either exists or it doesn't) and non-functional requirements as how well the implemented functionality adheres to different quality aspects. One such quality aspect, for example, is usability. 
@@ -78,5 +78,7 @@ Now, the main problem with the above requirement is that it is very hard to see 
 
 This way, it is much clearer what is required.
 
-# Further reading
+## Further Reading
 This was just a brief introduction of software requirements. There are lots more learn. For a more comprehensive overview of the Requirements Engineering field, you might want to have a look at [Software Requirements: Styles and Techniques. Soren Lauesen, Addison-Wesley, 2002](http://www.itu.dk/people/slauesen/SorenReqs.html).
+
+I also uploaded an [example of a Software Requirement Specification](https://github.com/sebbe33/building-your-first-oop-project/blob/master/examples/System%20Requirements%20Specification.pdf) , created by students in a requirements engineering course. Here you will find some examples of how to write requirements.
