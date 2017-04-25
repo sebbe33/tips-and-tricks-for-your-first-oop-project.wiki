@@ -8,7 +8,7 @@ You have probably already required some basic knowledge in UML (Unified Modeling
 * **Entities** (instead of classes). Entities are objects present in the domain. 
 * **Attributes** (instead of variables). Attributes represent data in an Entity. Unlike variables, they do not have any modifiers (private, public etc), and in most cases, their type can be omitted too (to increase readability).
 * **Functions**. Functions represent actions that can be performed by an entity. Like attributes, they do not have any modifiers, and types and arguments can often be omitted.
-* **Relations**. A relation can exist between two Entities. Relations can be of three types: uni-directional, bi-directional, and composition (i.e. containment). _Unless is is obvious why two entities are related, relations should be named_. A relations also always has **multiplicities**. A multiplicity is the definition of cardinality, i.e. restricting the amount of elements in a collection. Multiplicities are important in order to validate that you're actually producing a solution valid in the domain.
+* **Relations**. A relation can exist between two Entities. Relations can be of four types: uni-directional, bi-directional, inheritance, and composition (i.e. containment). _Unless is is obvious why two entities are related, relations should be named_. A relations also has **multiplicities**. A multiplicity is the definition of cardinality, i.e. restricting the amount of elements in a collection. Multiplicities are important in order to validate that you're actually producing a solution valid in the domain.
 
 The following example will demonstrate the basic components of a domain model (components are marked in red).
 
