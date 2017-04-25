@@ -10,8 +10,9 @@ You have probably already required some basic knowledge in UML (Unified Modeling
 * **Functions**. Functions represent actions that can be performed by an entity. Like attributes, they do not have any modifiers, and types and arguments can often be omitted.
 * **Relations**. A relation can exist between two Entities. Relations can be of three types: uni-directional, bi-directional, and composition (i.e. containment). _Unless is is obvious why two entities are related, relations should be named_. A relations also always has **multiplicities**. A multiplicity is the definition of cardinality, i.e. restricting the amount of elements in a collection. Multiplicities are important in order to validate that you're actually producing a solution valid in the domain.
 
-In the following example will demonstrate the basic components of a domain model (components are marked in red).
+The following example will demonstrate the basic components of a domain model (components are marked in red).
 
+![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/domain_model/components_of_a_domain_model.png)
 
 ## Things to think about
 1. This cannot be stressed enough: **model the domain - not the system**. That is, if you have any programming-specific references in your domain model, you've done wrong. If you see any entities named something along the lines of Menu, View, Controller, DataManager, etc. you have modelled the system - not the domain.
