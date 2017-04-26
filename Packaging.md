@@ -67,3 +67,11 @@ Based on the discussions above, we come up with the following package structure,
 
 
 ![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/packaging/packaging_silly_game.png)
+
+
+## Dealing with dependencies
+In the previous section we talked about logical dependencies between packages (components). However, implementing these logical dependencies can be very tricky. Notice that I call them logical, because they are just that - they represent what is a logical relation on a very abstract level. Quite often, we'd like turn the whole dependency hierarchy around. For example, in our domain model, the World entity contains everything else. This implies that World needs to be aware of everything else. However, our logical dependencies contradicts that. What do we do then?
+
+The simplest way is just to down the logical dependency hierarchy upside down. 
+
+TODO : Define a dependency
