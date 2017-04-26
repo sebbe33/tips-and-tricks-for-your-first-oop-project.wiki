@@ -14,6 +14,8 @@ The following example will demonstrate the basic components of a domain model (c
 
 ![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/domain_model/components_of_a_domain_model.png)
 
+The above example is a very domain model for a very simplistic game. As can be seen, the game consists of a world, and in that word we **always** have at least one player, but the maximum number of players are unlimited. Furthermore, each player has zero or one weapon. Notice here that the multiplicities and the type of the relations are important and we can infer certain things about the game by looking at them. For example, the model says that if there exist a weapon, it always belongs to (and is contained by) a Player. Strictly speaking, this means that there cannot be any weapons lying around in the world for a Player to pick up - meaning that a player is either spawned with a weapon or not (pretty stupid game, but still). 
+
 ## Things to think about
 1. This cannot be stressed enough: **model the domain - not the system**. That is, if you have any programming-specific references in your domain model, you've done wrong. If you see any entities named something along the lines of Menu, View, Controller, DataManager, etc. you have modelled the system - not the domain.
 2. If you find yourself wondering what is to be included and not, with regards to level of abstraction, think about how it would be in the real world. For example, in the real word there are no Menus, therefore such an entity should not be included. A useful analogy may be: _how would it work with a paper and a pen, instead of a system?_
