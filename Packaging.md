@@ -45,7 +45,14 @@ This day, we would put all code related to e.g. Character in the character packa
     * com.silly.game.world._view_
     * com.silly.game.world._controller_
 
-Using package-by-feature (if done right) may result in higher cohesion and lower coupling than using package-by-layer, especially as your application grows large. Since all feature-related code is contained within one package, the entire feature implementation, i.e. not only the model, may more easily be reused or removed. The drawback is that it may be hard to find suitable feature and manage dependencies between them, and if not done properly the whole thing might end up looking like a spider web.
+Using package-by-feature (if done right) may result in higher cohesion and lower coupling than using package-by-layer, especially as your application grows large. Since all feature-related code is contained within one package, the entire feature implementation, i.e. not only the model, may more easily be reused or removed. The drawback is that it may be hard to find suitable feature and manage dependencies between them, and if not done properly the whole thing might end up looking like a spider web. That said, **I would argue that the benefits of package-by-feature outweighs the drawbacks**.
 
 ## Defining Suitable Packages
-No matter if you're using package-by-layer or package-by-feature you will at some point be faced with the problem of defining suitable packages, i.e. **what to include where?**
+No matter if you're using package-by-layer or package-by-feature you will at some point be faced with the problem of defining suitable packages, i.e. **what to include where?** How do you determine how many packages, which packages, and what level of abstraction to define them at? All good questions, and as always there is not right answer to this. There are some general guidelines which I think should be followed though.
+
+The best way I have found to go about packaging is to think as a package as a _component_ of your application. Your application consists of several components and these components have dependencies on each other. The tricky thing is to manage these dependencies. Below follows a practical example of packaging the silly game example.
+
+### Packaging the Silly Game Example
+For the purpose of having a little more to work with, we extend our silly game example to include power-ups and power-downs, i.e. items which have a positive respectively negative effect on a player during a certain time period. This could for example be increased/decreased damage done by a weapon, increased/decreased health, but we do not include any specifics. The new, updated, domain model looks like this:
+
+![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/domain_model/silly_game_with_powerups.png)
