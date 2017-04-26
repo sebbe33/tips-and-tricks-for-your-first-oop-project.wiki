@@ -35,6 +35,9 @@ Another flaw in the first attempt is the lack of constraints between Weapon and 
 
 Notice how we have separate relations between World - Player, and World - Enemy. The reason for this is that if we were to have a relation between World - Character, which would be the natural thing to do, we would not keep the constrain that there needs to be at least 1 Player and 1 Enemy in the world
 
+## A relation can replace unnecessary entities
+When adding new items to a domain model it is often natural to think in terms of adding another entity. However, there are situations where an additional relation, or (re)naming a relation can be a much more effective approach. First, let me say that it is completely acceptable to have more than one relation between two entities (because not everyone is aware of this). Now, lets look at a situation where relations can replace new entities.
+
 ## Things to think about
 1. This cannot be stressed enough: **model the domain - not the system**. That is, if you have any programming-specific references in your domain model, you've done wrong. If you see any entities named something along the lines of Menu, View, Controller, DataManager, etc. you have modelled the system - not the domain.
 2. If you find yourself wondering what is to be included and not, with regards to level of abstraction, think about how it would be in the real world. For example, in the real word there are no Menus, therefore such an entity should not be included. A useful analogy may be: _how would it work with a paper and a pen, instead of a system?_
