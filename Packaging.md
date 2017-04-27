@@ -57,7 +57,7 @@ For the purpose of having a little more to work with, we extend our silly game e
 
 ![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/domain_model/silly_game_with_powerups.png)
 
-Now, how do we go about packaging this? To define components (packages), I like to think about a **logical dependency hierarchy**. What do I mean by this? Well, there are certain classes which inevitably be logically dependent on others. For example, power-ups and power-downs are logically dependent that they have a Player to act on, otherwise they won't be of any use - they will just 'be there'. The same goes for Weapon; if we don't have a character we'll have no one to use the weapons, thus we can say that Weapon is logically dependent on Character. **Notice that we don't have a logical dependency the other way around**. A Player can still be useful without a gun, i.e. we could still use a Player to go round and explore the World; Granted - it wouldn't be a very exciting game, but nonetheless possible. 
+Now, how do we go about packaging this? To define components (packages), I like to think about a **logical dependency hierarchy**. What do I mean by this? Well, there are certain classes which inevitably will be logically dependent on others. For example, power-ups and power-downs are logically dependent that they have a Player to act on, otherwise they won't be of any use - they will just 'be there'. The same goes for Weapon; if we don't have a character we'll have no one to use the weapons, thus we can say that Weapon is logically dependent on Character. **Notice that we don't have a logical dependency the other way around**. A Player can still be useful without a gun, i.e. we could still use a Player to go round and explore the World; Granted - it wouldn't be a very exciting game, but nonetheless possible. 
 
 When we have an idea about the logical hierarchy of our classes, we need to decide granularity of our components. For example, if we were to put Weapon, Armor, PowerUp, and PowerDown in the same package we would have quite coarse granularity, i.e. they are tied to each other and cannot be reused separately easily. For example, we couldn't easily remove the power-ups/downs and play the game only with Weapons/Armor. Instead, it makes more sense have one component _effect_, containing PowerUp and PowerDown-related classes, and one component _gear_, containing Weapon and Armor- related classes. This way, modularity is increased. Let's say that we have a component _character_, containing Player and Enemy-related classes. Both the _effect_ and the _gear_ component are then logically dependent on the _character_ component, as per previous argument. Theoretically, we should now be able to remove either the _effect_ component and/or the _gear_ component and play the game with decreased functionality. However, this is only theoretical, and we'll get to that in a minute.
 
@@ -66,19 +66,50 @@ How do you know when you've hit the right kind of granularity. One method, perha
 Based on the discussions above, we come up with the following package structure, as shown in the figure below. Please not that the red arrows only are there to display the logical dependencies.
 
 
-![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/packaging/packaging_silly_game.png)
+![](https://github.com/sebbe33/tips-and-tricks-for-your-first-oop-project/raw/master/examples/packaging/packaging_silly_game.png)
 
 
-Now, we've considered the case 
+We decide to call this approach the **top-down** approach, since we tried to design our packages in such a way that they are modular from top to bottom (remember our reasoning that you could still play the silly game without powerups or without weapons). This makes the components (packages) modular _within_ our application. However, there are also certain drawbacks to this approach. Primarily, it is hard to implement and it can cause low cohesion within the code (more on this later). Another drawback is that, in this case, the package structure is not very re-usable in other projects. In fact, the only component that is re-usable, all by itself, is World. Therefore, we introduce an alternative to the top-down approach of packaging, namely the **bottom-up** approach. Basically this is the exact same thing, but all logical dependencies are turned upside down, resulting in the following dependencies between the packages:
+
+![](https://github.com/sebbe33/tips-and-tricks-for-your-first-oop-project/raw/master/examples/packaging/packaging_silly_game_bottom_up.png)
+
+In our case, the bottom-up approach favours reusability, since both the Effect and Gear component are not dependent on anything, and as such they can be re-used in another project as is (compared to only World in the top-down approach). Furthermore, the bottom-up approach is also a more natural way of modelling dependencies, seen from a programmers perspective. For example, it is natural that a Player in the Character component has, i.e. contains, Weapons and Armor etc. (think that a Player has a list with e.g. Armor items). As such, Player is dependent on the Weapon and Armor, and therefore the Character component is dependent on the Gear component. As it happens, this is exactly the way we modelled it in the domain model, and therefore it is much easier to implement than the top-down approach. However, this also comes at a price of reduced modularity within the application, since now we can't simply remove e.g. the Gear package and play the game without Weapons and Armor. 
+
+Read on to find how you would implement code in such a way that actual dependencies match what the way we have imagined our logical dependencies.
 
 ## Dealing with dependencies
 In the previous section we talked about logical dependencies between packages (components). They are useful for figuring out how to define your packages. However, implementing the code to follow these dependencies can be very tricky. First we have to know what an actual dependency is.
 
 > A dependency from class A to class B is the usage of any method, variable, nested class, or other entities found in class B by class A. That is, if class A uses class B, then class A is dependent on class B.
 
-To implement the packages defined in the previous section, dependencies between classes in different packages should be follow the hierarchical logical dependencies. For example, the PowerUp class may reference the Player class, but the vice versa. In many situations this is unnatural and quite often, we'd like turn the whole dependency hierarchy around. For example, it is natural to think that a Player has PowerUps, not the other way around; that is why we modelled it that way in the domain model. What do we do then?
+**Why are we so interested in having dependencies in some form of hierarchy?**
+Actually, it is not about the hierarchy itself - that is just a useful tool for finding a natural order of things. We are interested in having dependencies that are **non-circular**. What does that mean?
 
-The simplest way is just to actually turn the logical dependency hierarchy upside down. This way, the dependencies naturally follow the domain model. This is a perfectly valid solution. Packages will still have high cohesion and low coupling, and they are structured in a proper manner. If we do this, we just use the logical dependencies to figure out how to structure our packages, then we forget about them. The most important thing, especially since this is your first project, is that we have non-circular dependencies (e.g. some form of hierarchy), and this satisfies that. It should be fairly easy, by looking at the domain model, how to implement packages this way.
+> A circular dependency is a set of dependencies such that there exist a dependency between classes A -> B, B -> C, and C -> A, where A != B. I.e., following a path of dependencies, there is at least one one path that leads back to the origin. 
 
-**Why are we so keep on getting hierarchical dependencies?**
+_(We are primarily interested in avoiding circular dependencies between packages, meaning that in the above definition, classes A and B are in separate packages.)_
+
+And why are circular dependencies so bad? Simply put, it decreases modularity. If we have circular dependencies between two packages, there is no way of using those packages (components) without one another - they always have to be used together. 
+
+### Fixing circular dependencies
+
+
+### Implementing the bottom-up approach.
+The dependencies in the bottom-up approach tend to naturally follow the domain model. This is a perfectly valid solution. It should be fairly easy, by looking at the domain model, how to implement packages this way - just take the domain model and develop your implementation in a similar manner. For example, a Character has a weapon in the domain model, then that's what you should put in your Character implementation.
+
+
+### Implementing the top-down approach.
+The top-down approach is much more trickier, since it basically contradicts the domain model on all containment relations. For example, instead of a Player having PowerUp that he is affected by (as in the domain model), the PowerUp should have a reference to a Player (but not necessarily contain a Player). Therefore, we need some place to store for example all PowerUps (which using the bottom-up approach would be stored in Player). There are several ways to go about this. One of the easiest way is to create a data manager for each type of class/classes. This manager is tasked with retrieving the classes of a certain type, matching certain conditions. This all sounds very abstract, so let me give you an example:
+
+We have a EffectDataManger for storing all PowerUps/PowerDowns used in the game. All PowerUps/PowerDowns have a reference to a Player who they affect. Now, we might in many situations want to retrieve the PowerUps affecting a certain Player. In the bottom-up approach this would be simple since the PowerUps are stored in Player. Since they here are stored in the PowerUpDataManager, we need to expose a method which returns all PowerUps that have a reference to a certain Player, passed as a parameter. Such a solution might look something like this:
+
+![](https://github.com/sebbe33/tips-and-tricks-for-your-first-oop-project/raw/master/examples/packaging/silly_game_top-down_solution.png)
+
+In a similar manner, data managers for other packages, dependent on some other package, can be implemented. All packages which are dependent on another package will need some sort of solution for storing data, e.g. a data manager.
+
+### Which approach to chose? 
+Which approach should you choose then? Top-down or bottom-up? If this is your first project, and you don't have a lot of experience with programming in general, the bottom-up approach is usually much simpler and I would then recommend it. If, however, you're up for a challenge, go for the top-down! It is not a choice between life and death; the important thing is
+
+> Make a choice in which direction your dependencies between packages should exist and stick to it. Don't introduce circular dependencies
+
 
