@@ -92,7 +92,22 @@ _(We are primarily interested in avoiding circular dependencies between packages
 And why are circular dependencies so bad? Simply put, it decreases modularity. If we have circular dependencies between two packages, there is no way of using those packages (components) without one another - they always have to be used together. 
 
 ### Fixing circular dependencies
+Thankfully, fixing circular dependencies is quite easy and there is a refactoring pattern which is quite generally applicable. First though, you should ask yourself if you have in fact placed the classes involved in a circular dependency in their correct packages? If not, maybe the the circular dependency will break if you move them to their correct packages. However, and I cannot stress this enough!
 
+> It should make sense to move a class to break a circular dependency it's involved in. Don't just move it to avoid circular dependencies, but move it because it fits better somewhere else.
+
+With that said, I made a little example, using the silly game, of an implementation which has a circular dependency. You will find the example [here](https://github.com/sebbe33/tips-and-tricks-for-your-first-oop-project/tree/master/examples/packaging/silly-game-with-circular-dependency/src). _Please refer to the code to follow along in the description of the problem_.
+
+The circular dependency in the example is between Player and PowerUp. A Player has a list of PowerUps, and therefore there exists a dependency in the direction of Character package -> Effect package. Now, a PowerUp also takes in a Player, who are to be the subject of the PowerUp, in the argument of its constructor. Therefore there also exists a dependency in the direction of Effect package -> Character package, hence we have a circular dependency between Player and PowerUp. This is visualized by [STAN4j](http://stan4j.com/), a tool for helping you analyze and find circular dependencies.
+
+To fixed this you have to decide which of the two dependencies above should be removed. I decide to follow bottom-up approach and have Player be dependent on PowerUp, but not the other way around. When you have decided, 
+1. the next step is to define a new Interface, containing exactly and only the methods used by PowerUp on a Player. In this case, PowerUp uses a getter and a setter for Player's health points. Thus we defined a new Interface `HealthAffectable` with a getter and a setter (the same method signature as that of the getter and setter in the Character base class). We put this interface in the Effect package. 
+
+2. Next up, we replace the usage of Player in PowerUp by the newly defined interface HealthAffectable. From now on the PowerUp knows only that its subject is a HealthAffectable, and that's all it needs to know. It does not need to know whether it is a Player, an Enemy, or something else with a health that it's affecting.
+
+3. We make Player implement the HealthAffectable interface. 
+
+Now we're done, and the refactored version of the code can be found [here](https://github.com/sebbe33/tips-and-tricks-for-your-first-oop-project/tree/master/examples/packaging/silly-game-without-circular-dependenies/src). Since HealthAffectable resides in the Effect package, there is no dependency in the direction of Effect package -> Character package anymore, and thus we have broken the circular dependency. It should be fairly easy to apply these steps on any similar problem. 
 
 ### Implementing the bottom-up approach.
 The dependencies in the bottom-up approach tend to naturally follow the domain model. This is a perfectly valid solution. It should be fairly easy, by looking at the domain model, how to implement packages this way - just take the domain model and develop your implementation in a similar manner. For example, a Character has a weapon in the domain model, then that's what you should put in your Character implementation.
