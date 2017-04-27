@@ -100,6 +100,8 @@ With that said, I made a little example, using the silly game, of an implementat
 
 The circular dependency in the example is between Player and PowerUp. A Player has a list of PowerUps, and therefore there exists a dependency in the direction of Character package -> Effect package. Now, a PowerUp also takes in a Player, who are to be the subject of the PowerUp, in the argument of its constructor. Therefore there also exists a dependency in the direction of Effect package -> Character package, hence we have a circular dependency between Player and PowerUp. This is visualized by [STAN4j](http://stan4j.com/), a tool for helping you analyze and find circular dependencies.
 
+<< TODO : Add screenshot of STAN analysis >>
+
 To fixed this you have to decide which of the two dependencies above should be removed. I decide to follow bottom-up approach and have Player be dependent on PowerUp, but not the other way around. When you have decided, 
 1. the next step is to define a new Interface, containing exactly and only the methods used by PowerUp on a Player. In this case, PowerUp uses a getter and a setter for Player's health points. Thus we defined a new Interface `HealthAffectable` with a getter and a setter (the same method signature as that of the getter and setter in the Character base class). We put this interface in the Effect package. 
 
@@ -108,6 +110,8 @@ To fixed this you have to decide which of the two dependencies above should be r
 3. We make Player implement the HealthAffectable interface. 
 
 Now we're done, and the refactored version of the code can be found [here](https://github.com/sebbe33/tips-and-tricks-for-your-first-oop-project/tree/master/examples/packaging/silly-game-without-circular-dependenies/src). Since HealthAffectable resides in the Effect package, there is no dependency in the direction of Effect package -> Character package anymore, and thus we have broken the circular dependency. It should be fairly easy to apply these steps on any similar problem. 
+
+<< TODO : Add screenshot of STAN analysis when refactored >>
 
 ### Implementing the bottom-up approach.
 The dependencies in the bottom-up approach tend to naturally follow the domain model. This is a perfectly valid solution. It should be fairly easy, by looking at the domain model, how to implement packages this way - just take the domain model and develop your implementation in a similar manner. For example, a Character has a weapon in the domain model, then that's what you should put in your Character implementation.
