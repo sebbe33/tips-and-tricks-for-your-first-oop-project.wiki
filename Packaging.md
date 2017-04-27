@@ -69,6 +69,8 @@ Based on the discussions above, we come up with the following package structure,
 ![](https://github.com/sebbe33/building-your-first-oop-project/raw/master/examples/packaging/packaging_silly_game.png)
 
 
+Now, we've considered the case 
+
 ## Dealing with dependencies
 In the previous section we talked about logical dependencies between packages (components). They are useful for figuring out how to define your packages. However, implementing the code to follow these dependencies can be very tricky. First we have to know what an actual dependency is.
 
