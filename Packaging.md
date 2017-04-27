@@ -70,8 +70,13 @@ Based on the discussions above, we come up with the following package structure,
 
 
 ## Dealing with dependencies
-In the previous section we talked about logical dependencies between packages (components). However, implementing these logical dependencies can be very tricky. Notice that I call them logical, because they are just that - they represent what is a logical relation on a very abstract level. Quite often, we'd like turn the whole dependency hierarchy around. For example, in our domain model, the World entity contains everything else. This implies that World needs to be aware of everything else. However, our logical dependencies contradicts that. What do we do then?
+In the previous section we talked about logical dependencies between packages (components). They are useful for figuring out how to define your packages. However, implementing the code to follow these dependencies can be very tricky. First we have to know what an actual dependency is.
 
-The simplest way is just to down the logical dependency hierarchy upside down. 
+> A dependency from class A to class B is the usage of any method, variable, nested class, or other entities found in class B by class A. That is, if class A uses class B, then class A is dependent on class B.
 
-TODO : Define a dependency
+To implement the packages defined in the previous section, dependencies between classes in different packages should be follow the hierarchical logical dependencies. For example, the PowerUp class may reference the Player class, but the vice versa. In many situations this is unnatural and quite often, we'd like turn the whole dependency hierarchy around. For example, it is natural to think that a Player has PowerUps, not the other way around; that is why we modelled it that way in the domain model. What do we do then?
+
+The simplest way is just to actually turn the logical dependency hierarchy upside down. This way, the dependencies naturally follow the domain model. This is a perfectly valid solution. Packages will still have high cohesion and low coupling, and they are structured in a proper manner. If we do this, we just use the logical dependencies to figure out how to structure our packages, then we forget about them. The most important thing, especially since this is your first project, is that we have non-circular dependencies (e.g. some form of hierarchy), and this satisfies that. It should be fairly easy, by looking at the domain model, how to implement packages this way.
+
+**Why are we so keep on getting hierarchical dependencies?**
+
